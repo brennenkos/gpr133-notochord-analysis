@@ -20,7 +20,7 @@
 <tr><td><sub>DATA</sub></td><td>Imaris statistics exports &nbsp;·&nbsp; not yet public</td></tr>
 </table>
 
-**Contents** &nbsp; [Repository](#repository) · [Dependencies](#dependencies) · [Running the code](#running-the-code) · [Data](#data) · [Figure map](#figure-map) · [Methods](#methods) · [Methods by figure](#methods-by-figure) · [AI disclosure](#ai-disclosure) · [License](#license)
+**Contents** &nbsp; [Repository](#repository) · [Dependencies](#dependencies) · [Running the code](#running-the-code) · [Data](#data) · [Figure map](#figure-map) · [Methods](#methods) · [Methods by figure](#methods-by-figure) · [AI disclosure](#ai-disclosure)
 
 <br>
 
@@ -35,8 +35,7 @@ gpr133-notochord-analysis/
 │                          figure_neighborhood.png     schematic: neighbor score
 ├── Forskolin Washouts/    Forskolin Washouts.ipynb    Supplementary Figure 2
 ├── environment.yml        package versions
-├── AI Disclosure.md
-└── LICENSE
+└── AI Disclosure.md
 ```
 
 Each notebook is self-contained and can be run on its own, in any order. Inside, the sections run in the same sequence: a description of what it makes · Imports · Config · Data Processing · Statistics (Initial Volume) · Graph Utilities · one section per figure panel.
@@ -94,8 +93,8 @@ Each notebook writes its graphs to `outputs/figures/`, using the same folder and
 |:---|:---|:---:|:---|
 | **1H** | Cells per fish · 2 and 5 DPF, WT vs Mutant | 2 | `1H (Cell Count)/`<br>`fig1_box_cells_per_fish.svg` |
 | **1I–1J** | 2 DPF initial volume · AP profile and split violin | 1, 3, 4 | `1I-1L (2:5DPF Init. Volume Plots)/I1-1J (2DPF Init. Volume Plots)/`<br>`initial_volume_2dpf_sd_wt_vs_mut_ap_large_text.svg`<br>`2DPF.svg` |
-| **1K–1L** | 5 DPF initial volume · AP profile, split violin, violin on its own axis | 1, 3, 4 | `1I-1L (2:5DPF Init. Volume Plots)/1K-1L (5DPF Init. Volume Plots/`<br>`initial_volume_5dpf_sd_wt_vs_mut_ap_large_text.svg`<br>`5DPF.svg`<br>`initial_volume_5dpf_sd_wt_vs_mut_sina_violin_outlined.svg` |
-| **1I–1L** | 2 and 5 DPF, WT and Mutant on one axis | 4 | `1I-1L (2:5DPF Init. Volume Plots)/`<br>`initial_volume_combined_wt_vs_mut_sina_violin_outlined.svg` |
+| **1K–1L** | 5 DPF initial volume · AP profile, split violin, violin on its own axis | 1, 3, 4 | `1I-1L (2:5DPF Init. Volume Plots)/1K-1L (5DPF Init. Volume Plots/`<br>`initial_volume_5dpf_sd_wt_vs_mut_ap_large_text.svg`<br>`5DPF.svg`<br>`initial_volume_5dpf_sd_wt_vs_mut_dot_violin_outlined.svg` |
+| **1I–1L** | 2 and 5 DPF, WT and Mutant on one axis | 4 | `1I-1L (2:5DPF Init. Volume Plots)/`<br>`initial_volume_combined_wt_vs_mut_dot_violin_outlined.svg` |
 | **1M** | 2 DPF neighbor score | 1, 6 | `1M-1N (2:5DPF Coordination Plots/1M (2DPF Coordination Plots)/`<br>`stacked_k2_clean_2dpf.svg`<br>`stacked_k2_clean_fish_2dpf.svg`<br>`stacked_k2_clean_fish_full_2dpf.svg` |
 | **1N** | 5 DPF neighbor score | 1, 6 | `1M-1N (2:5DPF Coordination Plots/1N (5DPF Coordination Plots)/`<br>`stacked_k2_clean_5dpf.svg`<br>`stacked_k2_clean_fish_5dpf.svg`<br>`stacked_k2_clean_fish_full_5dpf.svg` |
 | **1M–1N** | Both stages in one figure | 1, 6 | `1M-1N (2:5DPF Coordination Plots/2v5 DPF Combined/`<br>`stacked_k2_clean.svg`<br>`stacked_k2_clean_fish.svg`<br>`stacked_k2_clean_fish_full.svg` |
@@ -107,9 +106,9 @@ Each notebook writes its graphs to `outputs/figures/`, using the same folder and
 
 | Panel | Graph | Method | Files |
 |:---|:---|:---:|:---|
-| **4C–4D** | Slc12a2 · 3 DPF WT, non-injected vs injected · AP profile and violin | 1, 3, 4 | `4.C-D 3DPF Slc12a2a Init Volume./`<br>`slc12a2_3dpf_wt_nic_vs_injected_ap_large_text.svg`<br>`slc12a2_3dpf_wt_nic_vs_injected_sina_violin_outlined.svg` |
-| **4H** | Slc12a2 · 5 DPF, non-injected vs injected, WT and Mutant on one axis | 4 | `4.H 3:5 Init. Volume Comp./`<br>`slc12a2_nic_vs_injected_wt_and_mut_sina_violin_outlined.svg` |
-| **4I–4J** | Slc12a2 · 5 DPF, non-injected vs injected, WT and Mutant · AP profiles and violins | 1, 3, 4 | `4.I-J 5DPF Slc12a2 Init. Volume/`<br>`slc12a2_wt_nic_vs_injected_ap_large_text.svg`<br>`slc12a2_wt_nic_vs_injected_sina_violin_outlined.svg`<br>`slc12a2_mut_nic_vs_injected_ap_large_text.svg`<br>`slc12a2_mut_nic_vs_injected_sina_violin_outlined.svg` |
+| **4C–4D** | Slc12a2 · 3 DPF WT, non-injected vs injected · AP profile and violin | 1, 3, 4 | `4.C-D 3DPF Slc12a2a Init Volume./`<br>`slc12a2_3dpf_wt_nic_vs_injected_ap_large_text.svg`<br>`slc12a2_3dpf_wt_nic_vs_injected_dot_violin_outlined.svg` |
+| **4H** | Slc12a2 · 5 DPF, non-injected vs injected, WT and Mutant on one axis | 4 | `4.H 3:5 Init. Volume Comp./`<br>`slc12a2_nic_vs_injected_wt_and_mut_dot_violin_outlined.svg` |
+| **4I–4J** | Slc12a2 · 5 DPF, non-injected vs injected, WT and Mutant · AP profiles and violins | 1, 3, 4 | `4.I-J 5DPF Slc12a2 Init. Volume/`<br>`slc12a2_wt_nic_vs_injected_ap_large_text.svg`<br>`slc12a2_wt_nic_vs_injected_dot_violin_outlined.svg`<br>`slc12a2_mut_nic_vs_injected_ap_large_text.svg`<br>`slc12a2_mut_nic_vs_injected_dot_violin_outlined.svg` |
 
 ### Figure 5 &nbsp;<sub>`Figure 5/5.H-M/`</sub>
 
@@ -135,7 +134,7 @@ Chloride channels, laid out as Figure 5.
 
 | Panel | Graph | Method | Files |
 |:---|:---|:---:|:---|
-| **S2A** | 1 µM forskolin · one waterfall per fish and phase · WT Fish 4, 5; Mutant Fish 2, 3 | 7 | `S2.A-B 1-5 uM Waterfall Plots/S2.A 1um Washout/<WT \| Mutant>/Fish <N>/`<br>`1um <WT \| Mutant> Fish <N> <Before \| During \| After> (Phase Scale).svg` |
+| **S2A** | 1 µM forskolin · one waterfall per fish and phase · WT Fish 5, 6.3.26 Fish 1–3; Mutant Fish 2, 3 | 7 | `S2.A-B 1-5 uM Waterfall Plots/S2.A 1um Washout/<WT \| Mutant>/<fish>/`<br>`1um <WT \| Mutant> <fish> <Before \| During \| After> (Phase Scale).svg`<br>(`<fish>` is `Fish 2`, `Fish 3`, `Fish 5` or `6.3.26 Fish 1`–`3`) |
 | **S2B** | 5 µM forskolin · WT Fish 3, 4; Mutant Fish 2 | 7 | `S2.A-B 1-5 uM Waterfall Plots/S2.B 5um Washout/<WT \| Mutant>/Fish <N>/`<br>`5um <WT \| Mutant> Fish <N> <Before \| During \| After> (Phase Scale).svg` |
 | **S2C–S2D** | Washout movies · pooled, and every fish in its own panel | 1, 7 | `S2.C-D Washout Movies/`<br>`wt_vs_mut_1um_over_5um.mp4`<br>`wt_vs_mut_1um_over_5um_every_fish.mp4` |
 | **S2C–S2D** | One movie per fish | 1, 7 | `S2.C-D Washout Movies/Single fish/`<br>`1um_WT_Fish_5_2.10.26.mp4`<br>`1um_WT_6.3.26_Fish_1.mp4` · `_Fish_2.mp4` · `_Fish_3.mp4`<br>`1um_Mutant_Fish_2_9.16.25.mp4` · `1um_Mutant_Fish_3_9.16.25.mp4`<br>`5um_WT_Fish_3_12.5.25.mp4` · `5um_WT_Fish_4_12.5.25.mp4`<br>`5um_Mutant_Fish_2_9.24.25.mp4` |
@@ -147,7 +146,7 @@ Trpv4: panels A–E · Piezo1: panels F–J. `<channel>` is `trpv4` or `piezo1`.
 
 | Panel | Graph | Method | Files |
 |:---|:---|:---:|:---|
-| **S4A, S4F** | Initial volume violins · WT, Mutant, and both on one axis | 4 | `S4.A,F Init. Volume Violin Plots/<Trpv4 \| Piezo1>/`<br>`<channel>_wt_nic_vs_injected_sina_violin_outlined.svg`<br>`<channel>_mut_nic_vs_injected_sina_violin_outlined.svg`<br>`<channel>_nic_vs_injected_wt_and_mut_sina_violin_outlined.svg` |
+| **S4A, S4F** | Initial volume violins · WT, Mutant, and both on one axis | 4 | `S4.A,F Init. Volume Violin Plots/<Trpv4 \| Piezo1>/`<br>`<channel>_wt_nic_vs_injected_dot_violin_outlined.svg`<br>`<channel>_mut_nic_vs_injected_dot_violin_outlined.svg`<br>`<channel>_nic_vs_injected_wt_and_mut_dot_violin_outlined.svg` |
 | **S4B–C, S4G–H** | Initial volume AP profiles · WT and Mutant | 1, 3 | `S4.B-C,G-H Init. Volume AP Bins/<Trpv4 \| Piezo1>/`<br>`<channel>_wt_nic_vs_injected_ap_large_text.svg`<br>`<channel>_mut_nic_vs_injected_ap_large_text.svg` |
 | **S4D–E, S4I–J** | Neighbor score · WT and Mutant columns | 1, 6 | `S4.D-E,I-J Coordination Plots/<Trpv4 \| Piezo1>/`<br>`<channel>_stacked_k2_clean.svg`<br>`<channel>_stacked_k2_clean_fish.svg`<br>`<channel>_stacked_k2_clean_fish_full.svg` |
 
@@ -157,7 +156,7 @@ Ano1: panels A–E · Cftr: panels F–J · Lrrc8d: panels K–O. `<channel>` is
 
 | Panel | Graph | Method | Files |
 |:---|:---|:---:|:---|
-| **S5A, S5F, S5K** | Initial volume violins · WT, Mutant, and both on one axis | 4 | `S5.A,F,K Init. Volume Violin Plots/<Ano1 \| Cftr \| Lrrc8d>/`<br>`<channel>_wt_nic_vs_injected_sina_violin_outlined.svg`<br>`<channel>_mut_nic_vs_injected_sina_violin_outlined.svg`<br>`<channel>_nic_vs_injected_wt_and_mut_sina_violin_outlined.svg` |
+| **S5A, S5F, S5K** | Initial volume violins · WT, Mutant, and both on one axis | 4 | `S5.A,F,K Init. Volume Violin Plots/<Ano1 \| Cftr \| Lrrc8d>/`<br>`<channel>_wt_nic_vs_injected_dot_violin_outlined.svg`<br>`<channel>_mut_nic_vs_injected_dot_violin_outlined.svg`<br>`<channel>_nic_vs_injected_wt_and_mut_dot_violin_outlined.svg` |
 | **S5B–C, S5G–H, S5L–M** | Initial volume AP profiles · WT and Mutant | 1, 3 | `S5.B-C,G-H,L-M Init. Volume AP Bins/<Ano1 \| Cftr \| Lrrc8d>/`<br>`<channel>_wt_nic_vs_injected_ap_large_text.svg`<br>`<channel>_mut_nic_vs_injected_ap_large_text.svg` |
 | **S5D–E, S5I–J, S5N–O** | Neighbor score · WT and Mutant columns | 1, 6 | `S5.D-E,I-J,N-O Coordination Plots/<Ano1 \| Cftr \| Lrrc8d>/`<br>`<channel>_stacked_k2_clean.svg`<br>`<channel>_stacked_k2_clean_fish.svg`<br>`<channel>_stacked_k2_clean_fish_full.svg` |
 
@@ -200,7 +199,7 @@ Initial cell volume $`V_i(t_0)`$ (µm³) in $B = 50$ bins. Line: bin mean over t
 
 ### 4 &nbsp;·&nbsp; Initial volume · violins
 
-Every cell is a sina dot (horizontal jitter scaled by the local density, fixed random seed); each fish's mean is an outlined circle; the bar is the mean of the fish means.
+Every cell is a dot (horizontal jitter scaled by the local density, fixed random seed); each fish's mean is an outlined circle; the bar is the mean of the fish means.
 
 | Comparison | Test |
 |:---|:---|
@@ -277,10 +276,6 @@ Which analytical method draws which panel. Methods are described under [Methods]
 ## AI disclosure
 
 AI tools were used to help organize and document this repository; see [`AI Disclosure.md`](AI%20Disclosure.md).
-
-## License
-
-MIT; see [`LICENSE`](LICENSE).
 
 <br>
 
