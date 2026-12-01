@@ -4,7 +4,7 @@
 
 *Analysis code · cell volume, volume change and neighbor coordination along the zebrafish notochord*
 
-<sub>BRENNEN KOSMEH &nbsp;·&nbsp; BAGNAT LAB &nbsp;·&nbsp; DUKE UNIVERSITY</sub>
+<sub>BAGNAT LAB &nbsp;·&nbsp; DUKE UNIVERSITY</sub>
 
 </div>
 
