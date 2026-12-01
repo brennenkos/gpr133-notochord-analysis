@@ -20,7 +20,7 @@
 <tr><td><sub>DATA</sub></td><td>Imaris statistics exports &nbsp;·&nbsp; not yet public</td></tr>
 </table>
 
-**Contents** &nbsp; [Methods by figure](#methods-by-figure) · [Methods](#methods) · [Figure map](#figure-map) · [Repository](#repository) · [Running the code](#running-the-code) · [Dependencies](#dependencies) · [Data](#data) · [AI disclosure](#ai-disclosure) · [License](#license)
+**Contents** &nbsp; [Methods by figure](#methods-by-figure) · [Repository](#repository) · [Running the code](#running-the-code) · [Dependencies](#dependencies) · [Data](#data) · [Methods](#methods) · [Figure map](#figure-map) · [AI disclosure](#ai-disclosure) · [License](#license)
 
 <br>
 
@@ -37,6 +37,64 @@ Which analytical method draws which panel. Methods are described under [Methods]
 | **5** &nbsp; Volume change along the AP axis | AP Volume Change | O–R | | H–M | D–K | | | |
 | **6** &nbsp; Neighbor score (coordination) | Coordination | M–N | | | | | D–E, I–J | D–E, I–J, N–O |
 | **7** &nbsp; Forskolin washout time course | Forskolin Washouts | | | | | A–D | | |
+
+<br>
+
+## Repository
+
+```
+gpr133-notochord-analysis/
+├── Initial Volume/        Initial Volume.ipynb        Figures 1H–1L, 4, S4A–C, F–H, S5A–C, F–H, K–M
+├── AP Volume Change/      AP Volume Change.ipynb      Figures 1O–1R, 5H–5M, 6D–6K
+├── Coordination/          Coordination.ipynb          Figures 1M–1N, S4D–E, I–J, S5D–E, I–J, N–O
+├── Forskolin Washouts/    Forskolin Washouts.ipynb    Supplementary Figure 2
+├── environment.yml        package versions
+├── AI Disclosure.md
+└── LICENSE
+```
+
+Each notebook is self-contained and can be run on its own, in any order. Inside, the sections run in the same sequence: a description of what it makes · Imports · Config · Data Processing · Statistics (Initial Volume) · Graph Utilities · one section per figure panel.
+
+<br>
+
+## Running the code
+
+```
+conda env create -f environment.yml
+conda activate gpr133
+```
+
+1. Place the data in `Data/` at the repository root (see [Data](#data)).
+2. Open a notebook in VS Code or Jupyter and run all cells. Notebooks run from their own folder and find the repository root themselves.
+3. Graphs appear in `outputs/figures/`, and the plotted values in `outputs/analysis_output/`.
+
+The washout movies take about 10 minutes each. Set `RENDER_MOVIES` or `MOVIES` in the Config cell of `Forskolin Washouts.ipynb` to skip them or render a subset; the movie key (`Washout Heatmap.svg`) is written either way.
+
+<br>
+
+## Dependencies
+
+| Package | Version | Used for |
+|:---|:---|:---|
+| Python | 3.11.5 | |
+| numpy · pandas | 1.24.3 · 2.0.3 | data handling |
+| openpyxl | 3.1.5 | reading the Excel exports |
+| scipy · statsmodels | 1.11.1 · 0.14.0 | statistics |
+| plotly · kaleido | 6.3.0 · 0.2.1 | figures (SVG) and movie frames |
+| matplotlib | 3.7.2 | spine plates in the heat-color washout movies |
+| pillow · imageio · imageio-ffmpeg | 10.0.1 · 2.31.1 · 0.6.0 | movie assembly (MP4) |
+
+All are pinned in `environment.yml`. Outside Python:
+
+- **Fonts:** IBM Plex Sans must be installed (on macOS, in `~/Library/Fonts`); text widths are measured from the font files. Figures 5–6 use Arial.
+- **Platform:** macOS or Linux. Several output folder names contain `:`, which Windows does not allow.
+- **Reproducibility:** random seeds are fixed, so every plotted value is identical between runs. Plotly writes random element IDs into each SVG, so re-running gives the same graph but not byte-identical files.
+
+<br>
+
+## Data
+
+The input data are Imaris statistics exports (Excel, one sheet per fish) and are not yet public. The notebooks read them from `Data/` at the repository root, which is excluded from version control. Their layout and deposition will be documented here when the data are released.
 
 <br>
 
@@ -209,64 +267,6 @@ Ano1: panels A–E · Cftr: panels F–J · Lrrc8d: panels K–O. `<channel>` is
 | **S5A, S5F, S5K** | Initial volume violins · WT, Mutant, and both on one axis | 4 | `S5.A,F,K Init. Volume Violin Plots/<Ano1 \| Cftr \| Lrrc8d>/`<br>`<channel>_wt_nic_vs_injected_sina_violin_outlined.svg`<br>`<channel>_mut_nic_vs_injected_sina_violin_outlined.svg`<br>`<channel>_nic_vs_injected_wt_and_mut_sina_violin_outlined.svg` |
 | **S5B–C, S5G–H, S5L–M** | Initial volume AP profiles · WT and Mutant | 1, 3 | `S5.B-C,G-H,L-M Init. Volume AP Bins/<Ano1 \| Cftr \| Lrrc8d>/`<br>`<channel>_wt_nic_vs_injected_ap_large_text.svg`<br>`<channel>_mut_nic_vs_injected_ap_large_text.svg` |
 | **S5D–E, S5I–J, S5N–O** | Neighbor score · WT and Mutant columns | 1, 6 | `S5.D-E,I-J,N-O Coordination Plots/<Ano1 \| Cftr \| Lrrc8d>/`<br>`<channel>_stacked_k2_clean.svg`<br>`<channel>_stacked_k2_clean_fish.svg`<br>`<channel>_stacked_k2_clean_fish_full.svg` |
-
-<br>
-
-## Repository
-
-```
-gpr133-notochord-analysis/
-├── Initial Volume/        Initial Volume.ipynb        Figures 1H–1L, 4, S4A–C, F–H, S5A–C, F–H, K–M
-├── AP Volume Change/      AP Volume Change.ipynb      Figures 1O–1R, 5H–5M, 6D–6K
-├── Coordination/          Coordination.ipynb          Figures 1M–1N, S4D–E, I–J, S5D–E, I–J, N–O
-├── Forskolin Washouts/    Forskolin Washouts.ipynb    Supplementary Figure 2
-├── environment.yml        package versions
-├── AI Disclosure.md
-└── LICENSE
-```
-
-Each notebook is self-contained and can be run on its own, in any order. Inside, the sections run in the same sequence: a description of what it makes · Imports · Config · Data Processing · Statistics (Initial Volume) · Graph Utilities · one section per figure panel.
-
-<br>
-
-## Running the code
-
-```
-conda env create -f environment.yml
-conda activate gpr133
-```
-
-1. Place the data in `Data/` at the repository root (see [Data](#data)).
-2. Open a notebook in VS Code or Jupyter and run all cells. Notebooks run from their own folder and find the repository root themselves.
-3. Graphs appear in `outputs/figures/`, and the plotted values in `outputs/analysis_output/`.
-
-The washout movies take about 10 minutes each. Set `RENDER_MOVIES` or `MOVIES` in the Config cell of `Forskolin Washouts.ipynb` to skip them or render a subset; the movie key (`Washout Heatmap.svg`) is written either way.
-
-<br>
-
-## Dependencies
-
-| Package | Version | Used for |
-|:---|:---|:---|
-| Python | 3.11.5 | |
-| numpy · pandas | 1.24.3 · 2.0.3 | data handling |
-| openpyxl | 3.1.5 | reading the Excel exports |
-| scipy · statsmodels | 1.11.1 · 0.14.0 | statistics |
-| plotly · kaleido | 6.3.0 · 0.2.1 | figures (SVG) and movie frames |
-| matplotlib | 3.7.2 | spine plates in the heat-color washout movies |
-| pillow · imageio · imageio-ffmpeg | 10.0.1 · 2.31.1 · 0.6.0 | movie assembly (MP4) |
-
-All are pinned in `environment.yml`. Outside Python:
-
-- **Fonts:** IBM Plex Sans must be installed (on macOS, in `~/Library/Fonts`); text widths are measured from the font files. Figures 5–6 use Arial.
-- **Platform:** macOS or Linux. Several output folder names contain `:`, which Windows does not allow.
-- **Reproducibility:** random seeds are fixed, so every plotted value is identical between runs. Plotly writes random element IDs into each SVG, so re-running gives the same graph but not byte-identical files.
-
-<br>
-
-## Data
-
-The input data are Imaris statistics exports (Excel, one sheet per fish) and are not yet public. The notebooks read them from `Data/` at the repository root, which is excluded from version control. Their layout and deposition will be documented here when the data are released.
 
 <br>
 
