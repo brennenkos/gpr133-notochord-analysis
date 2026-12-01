@@ -1,8 +1,8 @@
 <div align="center">
 
-# Gpr133 Notochord Analysis
+# Adhesion GPCR Gpr133 regulates volume control and coordination *in vivo*
 
-*Cell volume, volume change and neighbor coordination along the zebrafish notochord*
+*Analysis code · cell volume, volume change and neighbor coordination along the zebrafish notochord*
 
 <sub>BAGNAT LAB &nbsp;·&nbsp; DUKE UNIVERSITY</sub>
 
@@ -11,7 +11,8 @@
 <br>
 
 <table>
-<tr><td><sub>MANUSCRIPT</sub></td><td><i>gpr133</i> and the zebrafish notochord &nbsp;·&nbsp; bioRxiv link to be added</td></tr>
+<tr><td><sub>RUNNING TITLE</sub></td><td>Gpr133 functions in cell volume control and coordination <i>in vivo</i></td></tr>
+<tr><td><sub>PREPRINT</sub></td><td>bioRxiv link to be added</td></tr>
 <tr><td><sub>AUTHOR</sub></td><td>Brennen Kosmeh</td></tr>
 <tr><td><sub>LANGUAGE</sub></td><td>Python 3.11 &nbsp;·&nbsp; Jupyter notebooks</td></tr>
 <tr><td><sub>NOTEBOOKS</sub></td><td>Initial Volume &nbsp;·&nbsp; AP Volume Change &nbsp;·&nbsp; Coordination &nbsp;·&nbsp; Forskolin Washouts</td></tr>
