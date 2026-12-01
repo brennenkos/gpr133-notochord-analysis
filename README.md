@@ -29,8 +29,10 @@
 ```
 gpr133-notochord-analysis/
 ├── Initial Volume/        Initial Volume.ipynb        Figures 1H–1L, 4, S4A–C, F–H, S5A–C, F–H, K–M
+│                          methods_ap_binning_5dpf.png schematic: AP normalization and binning
 ├── AP Volume Change/      AP Volume Change.ipynb      Figures 1O–1R, 5H–5M, 6D–6K
 ├── Coordination/          Coordination.ipynb          Figures 1M–1N, S4D–E, I–J, S5D–E, I–J, N–O
+│                          figure_neighborhood.png     schematic: neighbor score
 ├── Forskolin Washouts/    Forskolin Washouts.ipynb    Supplementary Figure 2
 ├── environment.yml        package versions
 ├── AI Disclosure.md
@@ -186,7 +188,7 @@ so that bin $b$ covers $`\left(\tfrac{b-1}{B}, \tfrac{b}{B}\right]`$. Because bi
 | $B = 25$ | volume change · neighbor score | 4.5 | ~90 µm | ~112 µm |
 | $B = 50$ | initial-volume AP profiles | 2.2 | ~45 µm | ~56 µm |
 
-A schematic of this step opens the Initial Volume, AP Volume Change and Coordination notebooks.
+Schematic: [`Initial Volume/methods_ap_binning_5dpf.png`](Initial%20Volume/methods_ap_binning_5dpf.png).
 
 ### 2 &nbsp;·&nbsp; Cells per fish
 
@@ -237,6 +239,8 @@ d_i = \frac{1}{\lvert N_i \rvert} \sum_{j \in N_i} \bigl\lvert V_i(t_0) - V_j(t_
 ```
 
 A $k = 2$ neighborhood spans a median of ~70–90 µm along the AP axis, comparable to one $B = 25$ bin; because it is defined by rank rather than position, it can extend across a bin boundary. Two properties to note: neighbors are adjacent in AP order but not necessarily in physical contact, and because $d_i$ is in µm³, it scales with cell size.
+
+Schematic: [`Coordination/figure_neighborhood.png`](Coordination/figure_neighborhood.png).
 
 Each fish's scores are averaged in $B = 25$ bins, and a group is drawn as the mean ± SEM over fish.
 
